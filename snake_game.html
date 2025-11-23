@@ -1,0 +1,1622 @@
+<html lang="en"><head><script>(function(firebaseConfig, initialAuthToken, appId) {
+        window.__firebase_config = firebaseConfig;
+        window.__initial_auth_token = initialAuthToken;
+        window.__app_id = appId;
+            })("\n{\n  \"apiKey\": \"AIzaSyCqyCcs2R2e7AegGjvFAwG98wlamtbHvZY\",\n  \"authDomain\": \"bard-frontend.firebaseapp.com\",\n  \"projectId\": \"bard-frontend\",\n  \"storageBucket\": \"bard-frontend.firebasestorage.app\",\n  \"messagingSenderId\": \"175205271074\",\n  \"appId\": \"1:175205271074:web:2b7bd4d34d33bf38e6ec7b\"\n}\n","eyJhbGciOiJSUzI1NiIsImtpZCI6IjA5ZmNiMTMxOGNkZGNmOWU4YjczZjZhMzM3ZTk2ZTIwNjJmMjEwZGIiLCJ0eXAiOiJKV1QifQ.eyJzdWIiOiJmaXJlYmFzZS1hZG1pbnNkay1mYnN2Y0BiYXJkLWZyb250ZW5kLmlhbS5nc2VydmljZWFjY291bnQuY29tIiwiYXVkIjoiaHR0cHM6Ly9pZGVudGl0eXRvb2xraXQuZ29vZ2xlYXBpcy5jb20vZ29vZ2xlLmlkZW50aXR5LmlkZW50aXR5dG9vbGtpdC52MS5JZGVudGl0eVRvb2xraXQiLCJ1aWQiOiIwNTUwMTIwMTk3MTIyMzM3NDQwNCIsImlzcyI6ImZpcmViYXNlLWFkbWluc2RrLWZic3ZjQGJhcmQtZnJvbnRlbmQuaWFtLmdzZXJ2aWNlYWNjb3VudC5jb20iLCJjbGFpbXMiOnsiYXBwSWQiOiJjXzFlOWNkMmFjYmY1NTA2MjFfc25ha2VfZ2FtZS5odG1sLTI0NiJ9LCJleHAiOjE3NjM4NTkzMjgsImlhdCI6MTc2Mzg1NTcyOCwiYWxnIjoiUlMyNTYifQ.lhi80QXKm1P22deuUODFVe1yTWswSvKwNtm-6NcYWROEW2lHY5fcHSUtN7iEUtdtr45xeIhGb5Gmq6O_Ie7J2_je2SBLiYd1If0P2sgPx6YM2BcYzz726O4pk6WYnRoJuFduZCpllxPusEj0IaS1fiFE3w7f8J5iioz_WGgd0Lx2zfVEOWF89CaPaI_DxrzNhxDtlRAK-PFMumOoCN-7q-lfvEzwYAMvswlYPtjD6zbpjbvrXXGOD2KYLEryA9_khFWdIRA4yimRu9L3V735_d31n_a45rJDouciBzbU3r_mtqLpFCJqFDtVaybucxi7mXN7eHTGqCKvq_I_K7WZoA","c_1e9cd2acbf550621_snake_game.html-246")</script><script>'use strict';var h=typeof Object.defineProperties=="function"?Object.defineProperty:function(a,b,d){if(a==Array.prototype||a==Object.prototype)return a;a[b]=d.value;return a};function l(a){a=["object"==typeof globalThis&&globalThis,a,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var b=0;b<a.length;++b){var d=a[b];if(d&&d.Math==Math)return d}throw Error("Cannot find global object");}var n=l(this);
+function p(a,b){if(b)a:{var d=n;a=a.split(".");for(var c=0;c<a.length-1;c++){var e=a[c];if(!(e in d))break a;d=d[e]}a=a[a.length-1];c=d[a];b=b(c);b!=c&&b!=null&&h(d,a,{configurable:!0,writable:!0,value:b})}}function r(a){function b(c){return a.next(c)}function d(c){return a.throw(c)}return new Promise(function(c,e){function f(g){g.done?c(g.value):Promise.resolve(g.value).then(b,d).then(f,e)}f(a.next())})}function t(a){return r(a())}
+p("Object.values",function(a){return a?a:function(b){var d=[],c;for(c in b)Object.prototype.hasOwnProperty.call(b,c)&&d.push(b[c]);return d}});p("Array.prototype.includes",function(a){return a?a:function(b,d){var c=this;c instanceof String&&(c=String(c));var e=c.length;d=d||0;for(d<0&&(d=Math.max(d+e,0));d<e;d++){var f=c[d];if(f===b||Object.is(f,b))return!0}return!1}});/*
+
+ MIT License
+
+ Copyright (c) 2017-2023 W.Y.
+
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the "Software"), to deal
+ in the Software without restriction, including without limitation the rights
+ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ copies of the Software, and to permit persons to whom the Software is
+ furnished to do so, subject to the following conditions:
+
+ The above copyright notice and this permission notice shall be included in
+ all copies or substantial portions of the Software.
+
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ SOFTWARE.
+
+*/
+function u(a,b){const d=a.style;b.backgroundColor&&(d.backgroundColor=b.backgroundColor);b.width&&(d.width=`${b.width}px`);b.height&&(d.height=`${b.height}px`);const c=b.style;c!=null&&Object.keys(c).forEach(e=>{d[e]=c[e]})};var v=(()=>{let a=0;return()=>{a+=1;return`u${`0000${(Math.random()*1679616<<0).toString(36)}`.slice(-4)}${a}`}})();function w(a){const b=[];for(let d=0,c=a.length;d<c;d++)b.push(a[d]);return b}let x=null;function y(a={}){return x?x:a.l?x=a.l:x=w(window.getComputedStyle(document.documentElement))}function z(a,b){return(a=(a.ownerDocument.defaultView||window).getComputedStyle(a).getPropertyValue(b))?parseFloat(a.replace("px","")):0}
+function A(a,b={}){var d;if(!(d=b.width)){d=z(a,"border-left-width");var c=z(a,"border-right-width");d=a.clientWidth+d+c}(b=b.height)||(b=z(a,"border-top-width"),c=z(a,"border-bottom-width"),b=a.clientHeight+b+c);return{width:d,height:b}}function B(a){return new Promise((b,d)=>{const c=new Image;c.onload=()=>{c.decode().then(()=>{requestAnimationFrame(()=>b(c))})};c.onerror=d;c.crossOrigin="anonymous";c.decoding="async";c.src=a})}
+function C(a){return t(function*(){return Promise.resolve().then(()=>(new XMLSerializer).serializeToString(a)).then(encodeURIComponent).then(b=>`data:image/svg+xml;charset=utf-8,${b}`)})}
+function D(a,b,d){return t(function*(){const c=document.createElementNS("http://www.w3.org/2000/svg","svg"),e=document.createElementNS("http://www.w3.org/2000/svg","foreignObject");c.setAttribute("width",`${b}`);c.setAttribute("height",`${d}`);c.setAttribute("viewBox",`0 0 ${b} ${d}`);e.setAttribute("width","100%");e.setAttribute("height","100%");e.setAttribute("x","0");e.setAttribute("y","0");e.setAttribute("externalResourcesRequired","true");c.appendChild(e);e.appendChild(a);return C(c)})}
+var E=(a,b)=>{if(a instanceof b)return!0;a=Object.getPrototypeOf(a);return a===null?!1:a.constructor.name===b.name||E(a,b)};function F(a,b){return y(b).map(d=>{const c=a.getPropertyValue(d),e=a.getPropertyPriority(d);return`${d}: ${c}${e?" !important":""};`}).join(" ")}
+function G(a,b,d,c){a=window.getComputedStyle(a,d);var e=a.getPropertyValue("content");if(e!==""&&e!=="none"){var f=v();try{b.className=`${b.className} ${f}`}catch(k){return}e=document.createElement("style");var g=e.appendChild;d=`.${f}:${d}`;a.cssText?(c=a.getPropertyValue("content"),c=`${a.cssText} content: '${c.replace(/'|"/g,"")}';`):c=F(a,c);g.call(e,document.createTextNode(`${d}{${c}}`));b.appendChild(e)}};function H(a){return a.search(/^(data:)/)!==-1}function I(a,b,d){return t(function*(){const c=yield fetch(a,b);if(c.status===404)throw Error(`Resource "${c.url}" not found`);const e=yield c.blob();return new Promise((f,g)=>{const k=new FileReader;k.onerror=g;k.onloadend=()=>{try{f(d({o:c,result:k.result}))}catch(m){g(m)}};k.readAsDataURL(e)})})}const J={};function K(a,b,d){let c=a.replace(/\?.*/,"");d&&(c=a);/ttf|otf|eot|woff2?/i.test(c)&&(c=c.replace(/.*\//,""));return b?`[${b}]${c}`:c}
+function L(a,b,d){return t(function*(){const c=K(a,b,d.C);if(J[c]!=null)return J[c];d.u&&(a+=(/\?/.test(a)?"&":"?")+(new Date).getTime());let e;try{const f=yield I(a,d.i,({o:g,result:k})=>{b||(b=g.headers.get("Content-Type")||"");return k.split(/,/)[1]});e=`data:${b};base64,${f}`}catch(f){e=d.B||""}return J[c]=e})};const M={P:"application/font-woff",R:"application/font-woff",N:"application/font-truetype",v:"application/vnd.ms-fontobject",H:"image/png",F:"image/jpeg",D:"image/jpeg",A:"image/gif",M:"image/tiff",L:"image/svg+xml",O:"image/webp"};function N(a){return(a=/\.([^./]*?)$/g.exec(a))?a[1]:""};function O(a){return t(function*(){const b=a.toDataURL();return b==="data:,"?a.cloneNode(!1):B(b)})}function aa(a,b){return t(function*(){if(a.currentSrc){var d=document.createElement("canvas");const c=d.getContext("2d");d.width=a.clientWidth;d.height=a.clientHeight;c==null||c.drawImage(a,0,0,d.width,d.height);d=d.toDataURL();return B(d)}d=a.poster;d=yield L(d,M[N(d).toLowerCase()]||"",b);return B(d)})}
+function ba(a,b){return t(function*(){try{let d;if(a==null?0:(d=a.contentDocument)==null?0:d.body)return yield P(a.contentDocument.body,b,!0)}catch(d){}return a.cloneNode(!1)})}function ca(a,b){return t(function*(){return E(a,HTMLCanvasElement)?O(a):E(a,HTMLVideoElement)?aa(a,b):E(a,HTMLIFrameElement)?ba(a,b):a.cloneNode(a.tagName!=null&&a.tagName.toUpperCase()==="SVG")})}
+function da(a,b,d){return t(function*(){if(b.tagName!=null&&b.tagName.toUpperCase()==="SVG")return b;let c=[];if(a.tagName!=null&&a.tagName.toUpperCase()==="SLOT"&&a.assignedNodes)c=w(a.assignedNodes());else{let e;if(E(a,HTMLIFrameElement)&&((e=a.contentDocument)==null?0:e.body))c=w(a.contentDocument.body.childNodes);else{let f;c=w(((f=a.shadowRoot)!=null?f:a).childNodes)}}if(c.length===0||E(a,HTMLVideoElement))return b;yield c.reduce((e,f)=>e.then(()=>P(f,d)).then(g=>{g&&b.appendChild(g)}),Promise.resolve());
+return b})}function ea(a,b,d){const c=b.style;if(c){var e=window.getComputedStyle(a);e.cssText?(c.cssText=e.cssText,c.transformOrigin=e.transformOrigin):y(d).forEach(f=>{let g=e.getPropertyValue(f);f==="font-size"&&g.endsWith("px")&&(g=`${Math.floor(parseFloat(g.substring(0,g.length-2)))-.1}px`);E(a,HTMLIFrameElement)&&f==="display"&&g==="inline"&&(g="block");f==="d"&&b.getAttribute("d")&&(g=`path(${b.getAttribute("d")})`);c.setProperty(f,g,e.getPropertyPriority(f))})}}
+function fa(a,b){E(a,HTMLSelectElement)&&(b=Array.from(b.children).find(d=>a.value===d.getAttribute("value")))&&b.setAttribute("selected","")}
+function ha(a,b){return t(function*(){var d=a.querySelectorAll?a.querySelectorAll("use"):[];if(d.length===0)return a;var c={};for(var e=0;e<d.length;e++){var f=d[e].getAttribute("xlink:href");if(f){const g=document.querySelector(f);a.querySelector(f)||!g||c[f]||(c[f]=yield P(g,b,!0))}}d=Object.values(c);if(d.length){c=document.createElementNS("http://www.w3.org/1999/xhtml","svg");c.setAttribute("xmlns","http://www.w3.org/1999/xhtml");c.style.position="absolute";c.style.width="0";c.style.height="0";
+c.style.overflow="hidden";c.style.display="none";e=document.createElementNS("http://www.w3.org/1999/xhtml","defs");c.appendChild(e);for(f=0;f<d.length;f++)e.appendChild(d[f]);a.appendChild(c)}return a})}
+function P(a,b,d){return t(function*(){return d||!b.filter||b.filter(a)?Promise.resolve(a).then(c=>ca(c,b)).then(c=>da(a,c,b)).then(c=>{E(c,Element)&&(ea(a,c,b),G(a,c,":before",b),G(a,c,":after",b),E(a,HTMLTextAreaElement)&&(c.textContent=a.value),E(a,HTMLInputElement)&&c.setAttribute("value",a.value),fa(a,c));return c}).then(c=>ha(c,b)):null})};const Q=/url\((['"]?)([^'"]+?)\1\)/g,ia=/url\([^)]+\)\s*format\((["']?)([^"']+)\1\)/g,ja=/src:\s*(?:url\([^)]+\)\s*format\([^)]+\)[,;]\s*)+/g;function ka(a){const b=[];a.replace(Q,(d,c,e)=>{b.push(e);return d});return b.filter(d=>!H(d))}
+function la(a,b,d,c){return t(function*(){try{const e=d?(new URL(b,d||void 0)).toString():b;let f;f=yield L(e,M[N(b).toLowerCase()]||"",c);return a.replace(new RegExp(`(url\\(['"]?)(${b.replace(/([.*+?^${}()|\[\]\/\\])/g,"\\$1")})(['"]?\\))`,"g"),`$1${f}$3`)}catch(e){}return a})}function ma(a,{I:b}){return b?a.replace(ja,d=>{for(;;){const [c,,e]=ia.exec(d)||[],f=c,g=e;if(!g)return"";if(g===b)return`src: ${f};`}}):a}
+function R(a,b,d){return t(function*(){if(a.search(Q)===-1)return a;const c=ma(a,d);return ka(c).reduce((e,f)=>e.then(g=>la(g,f,b,d)),Promise.resolve(c))})};function S(a,b,d){return t(function*(){var c;const e=(c=b.style)==null?void 0:c.getPropertyValue(a);return e?(c=yield R(e,null,d),b.style.setProperty(a,c,b.style.getPropertyPriority(a)),!0):!1})}function na(a,b){return t(function*(){(yield S("background",a,b))||(yield S("background-image",a,b));(yield S("mask",a,b))||(yield S("-webkit-mask",a,b))||(yield S("mask-image",a,b))||(yield S("-webkit-mask-image",a,b))})}
+function oa(a,b){return t(function*(){const d=E(a,HTMLImageElement);if(d&&!H(a.src)||E(a,SVGImageElement)&&!H(a.href.baseVal)){var c=d?a.src:a.href.baseVal,e=yield L(c,M[N(c).toLowerCase()]||"",b);yield new Promise((f,g)=>{a.onload=f;a.onerror=b.m?(...k)=>{try{f(b.m(...k))}catch(m){g(m)}}:g;a.decode&&(a.decode=f);a.loading==="lazy"&&(a.loading="eager");d?(a.srcset="",a.src=e):a.href.baseVal=e})}})}
+function pa(a,b){return t(function*(){const d=w(a.childNodes).map(c=>T(c,b));yield Promise.all(d).then(()=>a)})}function T(a,b){return t(function*(){E(a,Element)&&(yield na(a,b),yield oa(a,b),yield pa(a,b))})};const U={};function V(a){return t(function*(){var b=U[a];if(b!=null)return b;b=yield(yield fetch(a)).text();b={url:a,cssText:b};return U[a]=b})}function W(a,b){return t(function*(){let d=a.cssText;const c=/url\(["']?([^"')]+)["']?\)/g,e=(d.match(/url\([^)]+\)/g)||[]).map(f=>t(function*(){let g=f.replace(c,"$1");g.startsWith("https://")||(g=(new URL(g,a.url)).href);return I(g,b.i,({result:k})=>{d=d.replace(f,`url(${k})`);return[f,k]})}));return Promise.all(e).then(()=>d)})}
+function X(a){if(a==null)return[];const b=[];a=a.replace(/(\/\*[\s\S]*?\*\/)/gi,"");for(var d=RegExp("((@.*?keyframes [\\s\\S]*?){([\\s\\S]*?}\\s*?)})","gi");;){var c=d.exec(a);if(c===null)break;b.push(c[0])}a=a.replace(d,"");d=/@import[\s\S]*?url\([^)]*\)[\s\S]*?;/gi;for(c=RegExp("((\\s*?(?:\\/\\*[\\s\\S]*?\\*\\/)?\\s*?@media[\\s\\S]*?){([\\s\\S]*?)}\\s*?})|(([\\s\\S]*?){([\\s\\S]*?)})","gi");;){let e=d.exec(a);if(e===null)if(e=c.exec(a),e===null)break;else d.lastIndex=c.lastIndex;else c.lastIndex=
+d.lastIndex;b.push(e[0])}return b}
+function qa(a,b){return t(function*(){const d=[],c=[];a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach((f,g)=>{if(f.type===CSSRule.IMPORT_RULE){let k=g+1;f=V(f.href).then(m=>W(m,b)).then(m=>X(m).forEach(q=>{try{e.insertRule(q,q.startsWith("@import")?k+=1:e.cssRules.length)}catch(Da){}})).catch(()=>{});c.push(f)}})}catch(f){const g=a.find(k=>k.href==null)||document.styleSheets[0];e.href!=null&&c.push(V(e.href).then(k=>W(k,b)).then(k=>X(k).forEach(m=>{g.insertRule(m,g.cssRules.length)})).catch(()=>
+{}))}});return Promise.all(c).then(()=>{a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach(f=>{d.push(f)})}catch(f){}});return d})})}function ra(a){return a.filter(b=>b.type===CSSRule.FONT_FACE_RULE).filter(b=>b.style.getPropertyValue("src").search(Q)!==-1)}function sa(a,b){return t(function*(){if(a.ownerDocument==null)throw Error("Provided element is not within a Document");var d=w(a.ownerDocument.styleSheets);d=yield qa(d,b);return ra(d)})}
+function ta(a){function b(c){(c.style.fontFamily||getComputedStyle(c).fontFamily).split(",").forEach(e=>{d.add(e.trim().replace(/["']/g,""))});Array.from(c.children).forEach(e=>{e instanceof HTMLElement&&b(e)})}const d=new Set;b(a);return d}function ua(a,b){return t(function*(){const d=yield sa(a,b),c=ta(a);return(yield Promise.all(d.filter(e=>c.has(e.style.fontFamily.trim().replace(/["']/g,""))).map(e=>R(e.cssText,e.parentStyleSheet?e.parentStyleSheet.href:null,b)))).join("\n")})}
+function va(a,b){return t(function*(){const d=b.j!=null?b.j:b.K?null:yield ua(a,b);if(d){const c=document.createElement("style");c.appendChild(document.createTextNode(d));a.firstChild?a.insertBefore(c,a.firstChild):a.appendChild(c)}})};function wa(a,b={}){return t(function*(){const {width:d,height:c}=A(a,b),e=yield P(a,b,!0);yield va(e,b);yield T(e,b);u(e,b);return yield D(e,d,c)})}
+function xa(a,b={}){return t(function*(){const {width:d,height:c}=A(a,b);var e=yield wa(a,b);e=yield B(e);const f=document.createElement("canvas"),g=f.getContext("2d"),k=b.G||window.devicePixelRatio||1,m=b.h||d,q=b.g||c;f.width=m*k;f.height=q*k;!b.J&&(f.width>16384||f.height>16384)&&(f.width>16384&&f.height>16384?f.width>f.height?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384):f.width>16384?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=
+16384));f.style.width=`${m}`;f.style.height=`${q}`;b.backgroundColor&&(g.fillStyle=b.backgroundColor,g.fillRect(0,0,f.width,f.height));g.drawImage(e,0,0,f.width,f.height);return f})}function ya(a,b={}){return t(function*(){return(yield xa(a,b)).toDataURL()})};const za=["gemini.google.com","corp.google.com","proxy.googlers.com"];function Y(){return document.body.querySelectorAll('[class*="animate"]').length>0}function Z(a){return t(function*(){try{return yield ya(a,{h:a.offsetWidth,g:a.offsetHeight})}catch(d){var b=a.offsetHeight;const c=document.createElement("canvas");c.width=a.offsetWidth;c.height=b;return c.toDataURL("image/png")}})}
+function Aa(){return t(function*(){const a=document.body.offsetWidth,b=document.body.offsetHeight,d=document.body.cloneNode(!0);d.querySelectorAll('[class*="animate"]').forEach(c=>{c.classList.remove(...Array.from(c.classList).filter(e=>e.startsWith("animate")))});d.style.width=`${a}px`;d.style.height=`${b}px`;return d})}
+function Ba(a){return t(function*(){let b=document.body;if(Y()){var d=yield Aa();b=d;document.body.appendChild(d)}d=yield Z(b);Y()&&document.body.removeChild(b);window.parent.postMessage({type:"SEND_SCREENSHOT",image:d,topOffset:document.documentElement.scrollTop},a.origin)})}function Ca(a){return t(function*(){const b={type:"SEND_SCREENSHOT_FOR_DATA_VISUALIZATION",image:yield Z(document.body),topOffset:0};window.parent.postMessage(b,a.origin)})}
+window.addEventListener("message",a=>t(function*(){if(za.some(d=>a.origin.includes(d))){var b=a.data;b&&(b.type==="MAKE_SCREENSHOT"&&(yield Ba(a)),b.type==="MAKE_SCREENSHOT_FOR_DATA_VISUALIZATION"&&(yield Ca(a)))}}));
+</script><script>(function() {
+  // Ensure this script is executed only once
+  if (window.firebaseAuthBridgeScriptLoaded) {
+    return;
+  }
+  window.firebaseAuthBridgeScriptLoaded = true;
+
+  let nextTokenPromiseId = 0;
+
+  // Stores { resolve, reject } for ongoing token requests
+  const pendingTokenPromises = {};
+
+  // Listen for messages from the Host Application
+  window.addEventListener('message', function(event) {
+
+    const messageData = event.data;
+
+  if (messageData && messageData.type === 'RESOLVE_NEW_FIREBASE_TOKEN') {
+      const { success, token, error, promiseId } = messageData ?? {};
+      if (pendingTokenPromises[promiseId]) {
+        if (success) {
+          pendingTokenPromises[promiseId].resolve(token);
+        } else {
+          pendingTokenPromises[promiseId].reject(new Error(error || 'Token refresh failed from host.'));
+        }
+        delete pendingTokenPromises[promiseId];
+      }
+    }
+  });
+
+  // Expose a function for the Generated App to request a new Firebase token
+  window.requestNewFirebaseToken = function() {
+    const currentPromiseId = nextTokenPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingTokenPromises[currentPromiseId] = { resolve, reject };
+    });
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({
+        type: 'REQUEST_NEW_FIREBASE_TOKEN',
+        promiseId: currentPromiseId
+      }, '*');
+    } else {
+      pendingTokenPromises[currentPromiseId].reject(new Error('No parent window to request token from.'));
+      delete pendingTokenPromises[currentPromiseId];
+    }
+    return promise;
+  };
+})();</script><script>
+let realOriginalGetUserMedia = null;
+if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+  realOriginalGetUserMedia = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+}
+
+(function() {
+  if (navigator.mediaDevices && navigator.mediaDevices.__proto__) {
+    try {
+      Object.defineProperty(navigator.mediaDevices.__proto__, 'getUserMedia', {
+        get: function() {
+          return undefined; // Or throw an error
+        },
+        configurable: false
+      });
+    } catch (error) {
+      console.error("Error defining prototype getter:", error);
+    }
+  }
+})();
+
+(function() {
+  const pendingMediaResolvers = {};
+  let nextMediaPromiseId = 0;
+
+  function requestMediaPermissions(constraints) {
+    const mediaPromiseId = nextMediaPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingMediaResolvers[mediaPromiseId] = (granted) => {
+        delete pendingMediaResolvers[mediaPromiseId];
+        resolve(granted);
+      };
+    });
+
+    window.parent.postMessage({
+      type: 'requestMediaPermission',
+      constraints: constraints,
+      promiseId: mediaPromiseId,
+    }, '*');
+
+    return promise;
+  }
+
+  let originalGetUserMedia = realOriginalGetUserMedia;
+
+  function interceptGetUserMedia() {
+    if (navigator.mediaDevices) {
+      Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
+        value: function(constraints) {
+          return requestMediaPermissions(constraints).then((granted) => {
+            if (granted) {
+              if (originalGetUserMedia) {
+                return originalGetUserMedia(constraints);
+              } else {
+                throw new Error("Original getUserMedia not available.");
+              }
+            } else {
+              throw new DOMException('Permission denied', 'NotAllowedError');
+            }
+          });
+        },
+        writable: false,
+        configurable: false
+      });
+    }
+  }
+
+  interceptGetUserMedia();
+
+  const observer = new MutationObserver(function(mutationsList, observer) {
+    for (const mutation of mutationsList) {
+      if (mutation.type === 'reconfigured' && mutation.name === 'getUserMedia' && mutation.object === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'attributes' && mutation.attributeName === 'getUserMedia' && mutation.target === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'childList' && mutation.addedNodes) {
+        mutation.addedNodes.forEach(node => {
+          if (node === navigator.mediaDevices) {
+            interceptGetUserMedia();
+          }
+        });
+      }
+    }
+  });
+
+  function interceptSpeechRecognition() {
+    if (!window.SpeechRecognition && !window.webkitSpeechRecognition) {
+      return;
+    }
+
+    const OriginalSpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    const SpeechRecognitionWrapper = function(...args) {
+      const recognizer = new OriginalSpeechRecognition(...args);
+      const originalStart = recognizer.start.bind(recognizer);
+
+      recognizer.start = function() {
+        requestMediaPermissions({ audio: true }).then(granted => {
+          if (granted) {
+            originalStart();
+          } else {
+            const errorEvent = new SpeechRecognitionErrorEvent('error');
+            errorEvent.error = 'not-allowed'; // This is the standard error for permission denial.
+            recognizer.dispatchEvent(errorEvent);
+          }
+        });
+      };
+
+      return recognizer;
+    };
+
+    SpeechRecognitionWrapper.prototype = OriginalSpeechRecognition.prototype;
+    SpeechRecognitionWrapper.prototype.constructor = SpeechRecognitionWrapper;
+
+    if (window.SpeechRecognition) {
+      window.SpeechRecognition = SpeechRecognitionWrapper;
+    }
+    if (window.webkitSpeechRecognition) {
+      window.webkitSpeechRecognition = SpeechRecognitionWrapper;
+    }
+  }
+
+  interceptSpeechRecognition();
+
+  window.addEventListener('message', function(event) {
+    if (event.data) {
+      if (event.data.type === 'resolveMediaPermission') {
+        const { promiseId, granted } = event.data;
+        if (pendingMediaResolvers[promiseId]) {
+          pendingMediaResolvers[promiseId](granted);
+        }
+      }
+    }
+  });
+
+})();</script><script>(function() {
+  const originalConsoleLog = console.log;
+  const originalConsoleError = console.error;
+
+    /**
+   * Normalizes an error event or a promise rejection reason into a structured error object.
+   * @param {*} errorEventOrReason The error object or reason.
+   * @return {object} Structured error data { message, name, stack }.
+   */
+  function getErrorObject(errorEventOrReason) {
+    if (errorEventOrReason instanceof Error) {
+      return {
+        message: errorEventOrReason.message,
+        name: errorEventOrReason.name,
+        stack: errorEventOrReason.stack,
+      };
+    }
+    // Fallback for non-Error objects.
+    try {
+      return {
+        message: JSON.stringify(errorEventOrReason),
+        name: 'UnknownErrorType',
+        stack: null,
+      };
+    } catch (e) {
+      return {
+        message: String(errorEventOrReason),
+        name: 'UnknownErrorTypeNonStringifiable',
+        stack: null,
+      };
+    }
+  }
+
+  /**
+   * Converts an array of arguments (from log/error) into a single string.
+   * Handles Error objects specially to include their message and stack.
+   * @param {Array<*>} args - Arguments passed to console methods.
+   * @return {string} A string representation of the arguments.
+   */
+  function stringifyArgs(args) {
+    return args
+      .map((arg) => {
+        if (arg instanceof Error) {
+          const {message, stack} = arg;
+          return `Error: ${message}${stack ? ('\nStack: ' + stack) : ''}`;
+        }
+        if (typeof arg === 'object' && arg !== null) {
+          try {
+            return JSON.stringify(arg);
+          } catch (error) {
+            return '[Circular Object]';
+          }
+        } else {
+          return String(arg);
+        }
+      })
+      .join(' ');
+  }
+
+  console.log = function(...args) {
+    const logString = stringifyArgs(args);
+    window.parent.postMessage({ type: 'log', message: logString }, '*');
+    originalConsoleLog.apply(console, args);
+  };
+
+  console.error = function(...args) {
+    let errorData;
+    if (args.length > 0 && args[0] instanceof Error) {
+      const err = args[0];
+      // If the first arg is an Error, capture its details.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        ...getErrorObject(err),
+        rawArgsString: stringifyArgs(args.slice(1)),
+        timestamp: new Date().toISOString(),
+      };
+    } else {
+      // If not an Error object, treat all args as a general error message.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        message: stringifyArgs(args),
+        name: 'ConsoleLoggedError',
+        stack: null,
+        timestamp: new Date().toISOString(),
+      };
+    }
+    window.parent.postMessage(errorData, '*');
+    originalConsoleError.apply(console, args);
+  };
+
+  // Listen for global unhandled synchronous errors.
+  window.addEventListener('error', function(event) {
+    const errorDetails = event.error ? getErrorObject(event.error) : {
+      message: event.message,
+      name: 'GlobalError',
+      stack: null,
+      filename: event.filename,
+      lineno: event.lineno,
+      colno: event.colno,
+    };
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'global',
+      ...errorDetails,
+      message: errorDetails.message || event.message,
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+  // Listen for unhandled promise rejections (asynchronous errors).
+  window.addEventListener('unhandledrejection', function(event) {
+    const errorDetails = getErrorObject(event.reason);
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'unhandledrejection',
+      ...errorDetails,
+      message: errorDetails.message || 'Unhandled Promise Rejection',
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+})();</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classic Snake Game</title>
+    <!-- Using Inter font for a clean, modern look -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&amp;display=swap" rel="stylesheet">
+    <style>
+        /* --- Base Theme Variables (Default: Blue) --- */
+        :root {
+            --bg-color: #f2f2f2; 
+            --container-bg: #ffffff; 
+            --canvas-bg: #ececec; 
+            --canvas-border: #cccccc; 
+            
+            --snake-body: #2196F3; 
+            --snake-head: #1976D2; 
+            --snake-border: #1565C0;
+            
+            --food-color: #FF5722; 
+            --text-color: #333; 
+            --primary-color: #4CAF50; 
+            --primary-hover: #388E3C; 
+            --secondary-color: #9E9E9E; 
+            --secondary-hover: #757575; 
+            --download-color: #444444; 
+            --download-hover: #111111; 
+
+            --shadow-light: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* --- Classic Theme (data-theme="classic") --- */
+        body[data-theme="classic"] {
+            --bg-color: #384033; /* Darker Gray */
+            --container-bg: #4c5248; /* Dark Greenish Gray */
+            --canvas-bg: #222520; /* Near Black/Dark Green */
+            --canvas-border: #555c4e; 
+            
+            --snake-body: #66BB6A; /* Light Green */
+            --snake-head: #388E3C; /* Dark Green */
+            --snake-border: #1B5E20;
+            
+            --food-color: #FFEB3B; /* Yellow Food */
+            --text-color: #E0E0E0; /* Light text */
+            --primary-color: #2196F3; /* Blue primary button */
+            --primary-hover: #1E88E5; 
+            --secondary-color: #BDBDBD; 
+            --download-color: #777777; 
+            --download-hover: #444444;
+            --shadow-light: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* --- Dark Theme (data-theme="dark") --- */
+        body[data-theme="dark"] {
+            --bg-color: #121212;
+            --container-bg: #1e1e1e;
+            --canvas-bg: #2c2c2c;
+            --canvas-border: #444; 
+            
+            --snake-body: #EF5350; /* Light Red */
+            --snake-head: #C62828; /* Dark Red */
+            --snake-border: #B71C1C;
+            
+            --food-color: #64B5F6; /* Light Blue Food */
+            --text-color: #f0f0f0; 
+            --primary-color: #FF9800; /* Amber primary button */
+            --primary-hover: #FB8C00; 
+            --secondary-color: #757575; 
+            --download-color: #AAAAAA; 
+            --download-hover: #777777;
+            --shadow-light: 0 4px 10px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* --- Grape Soda Theme (data-theme="grape-soda") --- */
+        body[data-theme="grape-soda"] {
+            --bg-color: #3b3047; 
+            --container-bg: #5c4d74; 
+            --canvas-bg: #1c1523; 
+            --canvas-border: #8e7cc3; 
+            
+            --snake-body: #BB86FC; 
+            --snake-head: #673AB7; 
+            --snake-border: #5E35B1;
+            
+            --food-color: #FF5252; 
+            --text-color: #EFEFEF; 
+            --primary-color: #03DAC6; 
+            --primary-hover: #00BFA5; 
+            --secondary-color: #9E9E9E; 
+            --download-color: #AAAAAA; 
+            --download-hover: #777777;
+            --shadow-light: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        /* --- Acid Trip Theme (data-theme="acid-trip") --- */
+        body[data-theme="acid-trip"] {
+            --bg-color: #111111; 
+            --container-bg: #222222; 
+            --canvas-bg: #000000; 
+            --canvas-border: #4DFF00; 
+            
+            --snake-body: #FF00FF; 
+            --snake-head: #C300C3; 
+            --snake-border: #9C009C;
+            
+            --food-color: #4DFF00; 
+            --text-color: #FAFAFA; 
+            --primary-color: #00FFFF; 
+            --primary-hover: #00CCFF; 
+            --secondary-color: #FF9800; 
+            --download-color: #FFFFFF; 
+            --download-hover: #CCCCCC;
+            --shadow-light: 0 4px 15px rgba(255, 0, 255, 0.4);
+        }
+
+        /* --- Office Space Theme (data-theme="office-space") --- */
+        body[data-theme="office-space"] {
+            --bg-color: #EBEBE0; 
+            --container-bg: #FFFFFF; 
+            --canvas-bg: #F0F0F0; 
+            --canvas-border: #A9A9A9; 
+            
+            --snake-body: #B0C4DE; 
+            --snake-head: #4682B4; 
+            --snake-border: #2C5E8B;
+            
+            --food-color: #C62828; 
+            --text-color: #333333; 
+            --primary-color: #556B2F; 
+            --primary-hover: #3E5421; 
+            --secondary-color: #A9A9A9; 
+            --download-color: #444444; 
+            --download-hover: #111111;
+            --shadow-light: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color); 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+            user-select: none;
+            color: var(--text-color);
+            transition: background-color 0.3s; 
+        }
+
+        .game-container {
+            background-color: var(--container-bg); 
+            border-radius: 12px;
+            box-shadow: var(--shadow-light);
+            padding: 20px;
+            text-align: center;
+            width: 100%;
+            max-width: 550px; 
+            transition: background-color 0.3s, box-shadow 0.3s;
+        }
+
+        h1 {
+            color: var(--text-color);
+            margin-top: 0;
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+
+        #score {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            transition: color 0.3s;
+        }
+
+        #gameCanvas {
+            border: 1px solid var(--canvas-border);
+            background-color: var(--canvas-bg); 
+            border-radius: 4px;
+            display: block;
+            touch-action: none; 
+            width: 100%; 
+            aspect-ratio: 1 / 1; 
+            max-width: 500px; 
+            margin: 0 auto;
+            transition: border-color 0.3s, background-color 0.3s;
+        }
+
+        .controls {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap; 
+        }
+
+        button {
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s, box-shadow 0.2s;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Primary Button (Start, Play Again) */
+        #startButton, #restartButton, #okayButton, .save-settings-btn {
+            background-color: var(--primary-color);
+        }
+        #startButton:hover, #restartButton:hover, #okayButton:hover, .save-settings-btn:hover {
+            background-color: var(--primary-hover);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Secondary Button (Pause, Settings, Change Settings) */
+        #pauseButton, #settingsButton, #modifySettingsButton {
+            background-color: var(--secondary-color);
+        }
+        #pauseButton:hover, #settingsButton:hover, #modifySettingsButton:hover {
+            background-color: var(--secondary-hover);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Download Button */
+        #downloadButton {
+            background-color: var(--download-color);
+        }
+        #downloadButton:hover {
+            background-color: var(--download-hover);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+        
+        /* Overlay Styles (Shared for Status and Settings) */
+        .overlay {
+            position: fixed; 
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5); 
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .overlay-content {
+            background-color: var(--container-bg);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 90%;
+            width: 400px;
+            color: var(--text-color);
+            transition: background-color 0.3s;
+        }
+        
+        /* --- Settings Specific Scrolling CSS --- */
+        #settingsOverlay .overlay-content { 
+            max-height: 90vh; /* Limit height to 90% of viewport height */
+            overflow-y: auto; /* Enable vertical scrolling */
+        }
+        /* --- End Scrolling CSS --- */
+
+        .overlay h2 {
+            margin-top: 0;
+            color: var(--text-color);
+            border-bottom: 1px solid var(--canvas-border);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            transition: color 0.3s;
+        }
+        
+        .overlay-content h2#statusTitle {
+            color: var(--food-color); 
+        }
+        
+        /* Settings specific styles */
+        .setting-group {
+            text-align: left;
+            margin-bottom: 20px;
+            padding: 10px;
+            border: 1px solid var(--canvas-border);
+            border-radius: 6px;
+        }
+        .setting-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-color);
+        }
+        .option-label {
+            display: block; 
+            margin-right: 15px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            padding: 5px 0;
+        }
+        .option-label input[type="radio"], .option-label input[type="checkbox"] {
+            margin-right: 5px;
+            accent-color: var(--primary-color);
+        }
+
+        /* Layout for Game Over buttons */
+        #statusOverlay .overlay-content button {
+            margin: 5px;
+        }
+
+
+        @media (max-width: 600px) {
+            .game-container {
+                padding: 15px;
+            }
+            h1 {
+                font-size: 1.5rem;
+            }
+            .controls {
+                gap: 8px;
+            }
+            .controls button {
+                flex-grow: 1;
+                min-width: 120px;
+            }
+            .overlay-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body data-theme="default">
+
+    <div class="game-container">
+        <h1>🐍 Google Snake</h1>
+
+        <div id="score">Score: 0</div>
+
+        <canvas id="gameCanvas" width="500" height="500"></canvas>
+
+        <div class="controls">
+            <!-- Start and Pause/Resume toggle visibility based on isRunning state -->
+            <button id="startButton" style="display: inline-block;">Start Game</button>
+            <button id="pauseButton" style="display: none;">Pause</button>
+            <button id="settingsButton">Settings</button>
+            <button id="downloadButton">Download Game</button>
+        </div>
+
+        <!-- Game Over / Instructions Overlay -->
+        <div id="statusOverlay" class="overlay" style="display: none;">
+            <div class="overlay-content">
+                <h2 id="statusTitle">Instructions</h2>
+                <p id="statusMessage">
+                    Use the **Arrow Keys** or **WASD** (Desktop) or **Swipe** (Mobile) to control the snake.
+                    Eat the dots to grow and increase your score.
+                    <br><br>
+                    Press the **Start Game** button to begin.
+                </p>
+                <button id="okayButton">Okay, Got It!</button>
+                <button id="restartButton" style="display: none;">Play Again</button>
+                <button id="modifySettingsButton" style="display: none;">Change Settings</button>
+            </div>
+        </div>
+        
+        <!-- Settings Modal -->
+        <div id="settingsOverlay" class="overlay" style="display: none;">
+            <div class="overlay-content">
+                <h2>Game Settings</h2>
+                
+                <form id="settingsForm">
+                    
+                    <!-- Theme Setting -->
+                    <div class="setting-group">
+                        <label>Color Theme:</label>
+                        <label class="option-label">
+                            <input type="radio" name="theme" value="default" checked=""> Default (Blue/Light)
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="theme" value="classic"> Classic (Green/Dark)
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="theme" value="dark"> Dark Mode (Red/Black)
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="theme" value="grape-soda"> Grape Soda (Purple/Teal)
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="theme" value="acid-trip"> Acid Trip (Neon Pink/Green)
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="theme" value="office-space"> Office Space (Stapler Red/Beige)
+                        </label>
+                    </div>
+                    
+                    <!-- Speed Setting -->
+                    <div class="setting-group">
+                        <label>Snake Speed:</label>
+                        <label class="option-label">
+                            <input type="radio" name="speed" value="slow"> Slow
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="speed" value="medium" checked=""> Medium (Default)
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="speed" value="fast"> Fast
+                        </label>
+                    </div>
+
+                    <!-- Wall Setting -->
+                    <div class="setting-group">
+                        <label>Wall Mode:</label>
+                        <label class="option-label">
+                            <input type="radio" name="walls" value="classic" checked=""> Classic (Bounces off walls)
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="walls" value="teleport"> Teleport (Goes through walls)
+                        </label>
+                    </div>
+                    
+                    <!-- Food Setting -->
+                    <div class="setting-group">
+                        <label>Food Generation:</label>
+                        <label class="option-label">
+                            <input type="radio" name="food" value="single" checked=""> Single Food (Default)
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="food" value="random"> Random Count (Up to 3)
+                        </label>
+                    </div>
+                    
+                    <!-- Modifiers -->
+                    <div class="setting-group">
+                        <label>Game Modifiers (Can be combined):</label>
+                        <label class="option-label">
+                            <input type="checkbox" name="modInvert" id="modInvert"> Inverted Controls (Reverses all input)
+                        </label>
+                        <label class="option-label">
+                            <input type="checkbox" name="modLargeFood" id="modLargeFood"> Large Food (+2 Points per dot)
+                        </label>
+                        <label class="option-label">
+                            <input type="checkbox" name="modHotdog" id="modHotdog"> Hotdog Mode (Longer starting snake)
+                        </label>
+                        <label class="option-label">
+                            <input type="checkbox" name="modCheese" id="modCheese"> Cheese Mode (Food skin change)
+                        </label>
+                        <label class="option-label">
+                            <input type="checkbox" name="modStatue" id="modStatue"> Statue Mode (Food becomes permanent obstacle, no growth)
+                        </label>
+                        <label class="option-label">
+                            <input type="checkbox" name="modTwin" id="modTwin"> Twin Mode (Control two snakes at once!)
+                        </label>
+                        <label class="option-label">
+                            <input type="checkbox" name="modYinYang" id="modYinYang"> Yin Yang Mode (90-degree Mirrored Controls)
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="save-settings-btn">Save Settings &amp; Close</button>
+                </form>
+            </div>
+        </div>
+        
+    </div>
+
+    <script>
+        // --- DOM Elements ---
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const scoreDisplay = document.getElementById('score');
+        const startButton = document.getElementById('startButton');
+        const pauseButton = document.getElementById('pauseButton');
+        const settingsButton = document.getElementById('settingsButton');
+        const downloadButton = document.getElementById('downloadButton'); 
+        const statusOverlay = document.getElementById('statusOverlay');
+        const settingsOverlay = document.getElementById('settingsOverlay');
+        const statusTitle = document.getElementById('statusTitle');
+        const statusMessage = document.getElementById('statusMessage');
+        const restartButton = document.getElementById('restartButton');
+        const okayButton = document.getElementById('okayButton'); 
+        const modifySettingsButton = document.getElementById('modifySettingsButton'); 
+        const settingsForm = document.getElementById('settingsForm');
+
+        // --- Game Configuration & Settings ---
+        const GRID_SIZE = 20; 
+        
+        const SPEED_MAP = {
+            'slow': 150,
+            'medium': 100,
+            'fast': 60
+        };
+
+        let gameSettings = {
+            theme: 'default', // 'default', 'classic', 'dark', 'grape-soda', 'acid-trip', 'office-space'
+            speed: 'medium', // 'slow', 'medium', 'fast'
+            walls: 'classic', // 'classic', 'teleport'
+            food: 'single', // 'single', 'random'
+            modifiers: { 
+                invertedControls: false,
+                largeFood: false,
+                twinMode: false,
+                yinYangMode: false,
+                cheeseMode: false,
+                statueMode: false,
+                hotdogMode: false,
+            }
+        };
+
+        let gameSpeed = SPEED_MAP[gameSettings.speed];
+
+        // --- Game State ---
+        let snake = []; 
+        let snake2 = []; // For Twin Mode
+        let food = []; 
+        let staticObstacles = []; // For Statue Mode
+        let score = 0; 
+        let dx = 1, dy = 0; 
+        let gameLoopInterval;
+        let isPaused = true;
+        let isRunning = false;
+        let nextDirection = { dx: 1, dy: 0 };
+        let isChangingDirection = false; 
+
+        // --- Canvas Setup ---
+        let width, height, cellUnit;
+        
+        /** Sets up the canvas size to be square and calculates cell size. */
+        function setupCanvas() {
+            const container = canvas.parentElement;
+            // Use 500px as the max size, adjusting for container width
+            const size = Math.min(container.clientWidth, 500); 
+            width = height = size;
+            canvas.width = width;
+            canvas.height = height;
+            
+            cellUnit = width / GRID_SIZE;
+
+            if (!isRunning) {
+                drawGrid();
+            }
+        }
+        
+        /** Applies the selected theme by setting the data-theme attribute on the body. */
+        function applyTheme(themeName) {
+            document.body.setAttribute('data-theme', themeName);
+        }
+
+        // --- Core Game Functions ---
+
+        /** Resets all game state variables and applies current settings. */
+        function initGame() {
+            // Determine initial length based on Hotdog Mode
+            const initialLength = gameSettings.modifiers.hotdogMode ? 6 : 1; 
+            const startX = Math.floor(GRID_SIZE * 0.5);
+            
+            // Initialize Snake 1
+            snake = [];
+            for (let i = 0; i < initialLength; i++) {
+                snake.push({ x: startX - i, y: 10 });
+            }
+            dx = 1; dy = 0; 
+            nextDirection = { dx: 1, dy: 0 };
+            isChangingDirection = false;
+            
+            // Initialize Snake 2 for Twin Mode
+            if (gameSettings.modifiers.twinMode) {
+                snake2 = [];
+                for (let i = 0; i < initialLength; i++) {
+                    // Start snake 2 at a different position
+                    snake2.push({ x: startX - i, y: 5 }); 
+                }
+            } else {
+                snake2 = [];
+            }
+            
+            staticObstacles = []; // Reset for Statue Mode
+            score = 0;
+            
+            gameSpeed = SPEED_MAP[gameSettings.speed];
+            clearInterval(gameLoopInterval);
+            
+            applyTheme(gameSettings.theme);
+            
+            food = generateFood(); 
+            
+            scoreDisplay.textContent = `Score: 0`;
+
+            setupCanvas();
+            drawGame();
+            
+            // Update button visibility for running state
+            pauseButton.textContent = 'Pause';
+            pauseButton.disabled = false;
+            pauseButton.style.display = 'inline-block'; // SHOW PAUSE
+            startButton.style.display = 'none'; // HIDE START
+            
+            restartButton.style.display = 'none';
+            okayButton.style.display = 'none'; 
+            modifySettingsButton.style.display = 'none'; 
+            hideOverlay(statusOverlay);
+        }
+
+        /** Starts the main game loop. */
+        function startGame() {
+            if (isRunning) return;
+            isRunning = true;
+            isPaused = false;
+            initGame();
+            gameLoopInterval = setInterval(gameLoop, gameSpeed);
+        }
+        
+        /** Dismisses the instruction overlay. */
+        function dismissInstructions() {
+            if (!isRunning) {
+                hideOverlay(statusOverlay);
+                startButton.style.display = 'inline-block'; // SHOW START
+                pauseButton.style.display = 'none'; // HIDE PAUSE
+                modifySettingsButton.style.display = 'none'; 
+            }
+        }
+
+        /** Toggles the game pause state. */
+        function pauseGame() {
+            if (!isRunning) return;
+            isPaused = !isPaused;
+            pauseButton.textContent = isPaused ? 'Resume' : 'Pause';
+
+            if (isPaused) {
+                clearInterval(gameLoopInterval);
+                statusTitle.textContent = 'Paused';
+                statusMessage.innerHTML = 'Game is paused. Click "Resume" or press SPACE to continue.';
+                okayButton.style.display = 'inline-block';
+                okayButton.textContent = 'Resume';
+                restartButton.style.display = 'none';
+                modifySettingsButton.style.display = 'none';
+                statusOverlay.style.display = 'flex';
+            } else {
+                hideOverlay(statusOverlay);
+                gameLoopInterval = setInterval(gameLoop, gameSpeed);
+            }
+        }
+
+        /** Ends the game and displays the Game Over screen. */
+        function gameOver() {
+            clearInterval(gameLoopInterval);
+            isRunning = false;
+            isPaused = true;
+            
+            // Update button visibility for game over state
+            pauseButton.disabled = true;
+            pauseButton.style.display = 'none'; // HIDE PAUSE
+            startButton.style.display = 'none'; // ENSURE START IS HIDDEN
+            
+            // Show restart and new modify buttons in the overlay
+            restartButton.style.display = 'inline-block';
+            modifySettingsButton.style.display = 'inline-block'; 
+            okayButton.style.display = 'none';
+
+            statusTitle.textContent = 'Game Over!'; 
+            statusMessage.innerHTML = `You hit an obstacle or yourself. Your final score is ${score}! Press "Play Again" to restart with the same settings, or "Change Settings" to adjust modifiers.`;
+            statusOverlay.style.display = 'flex';
+        }
+        
+        /** Handles the main game logic loop. */
+        function gameLoop() {
+            if (isPaused) return;
+
+            dx = nextDirection.dx;
+            dy = nextDirection.dy;
+            isChangingDirection = false;
+
+            advanceSnake();
+            if (checkCollision()) {
+                gameOver();
+                return;
+            }
+            
+            const foodEaten = checkFoodEaten();
+            
+            if (!foodEaten || gameSettings.modifiers.statueMode) {
+                // If no food was eaten OR if in Statue Mode (which prevents growth), remove the tail 
+                // to simulate movement.
+                snake.pop(); 
+                if (gameSettings.modifiers.twinMode) {
+                    snake2.pop();
+                }
+            } else {
+                // Food was eaten AND not in Statue Mode, the tail is NOT removed, allowing growth.
+                
+                // Speed up logic (capped at 'fast' speed)
+                if (score % 5 === 0 && gameSpeed > SPEED_MAP.fast) {
+                    gameSpeed = Math.max(gameSpeed - 5, SPEED_MAP.fast);
+                    clearInterval(gameLoopInterval);
+                    gameLoopInterval = setInterval(gameLoop, gameSpeed);
+                }
+            }
+
+            drawGame();
+        }
+
+        // --- Drawing Functions ---
+
+        /** Draws the grid background. */
+        function drawGrid() {
+            ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--canvas-bg');
+            ctx.fillRect(0, 0, width, height); 
+            
+            ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--canvas-border');
+            ctx.lineWidth = 0.5;
+            
+            for (let i = 0; i <= GRID_SIZE; i++) {
+                ctx.beginPath();
+                ctx.moveTo(i * cellUnit, 0);
+                ctx.lineTo(i * cellUnit, height);
+                ctx.stroke();
+            }
+
+            for (let i = 0; i <= GRID_SIZE; i++) {
+                ctx.beginPath();
+                ctx.moveTo(0, i * cellUnit);
+                ctx.lineTo(width, i * cellUnit);
+                ctx.stroke();
+            }
+        }
+        
+        /** Helper function to draw a specific snake instance. */
+        function drawSnakeSegment(currentSnake, headColor, bodyColor) {
+             currentSnake.forEach((segment, index) => {
+                const x = segment.x * cellUnit;
+                const y = segment.y * cellUnit;
+                
+                // Set colors based on snake role
+                ctx.fillStyle = index === 0 ? headColor : bodyColor;
+                ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--snake-border');
+                ctx.lineWidth = 1.5; 
+                
+                const radius = cellUnit * 0.15; 
+                
+                // Draw rounded rectangle for the snake segment
+                ctx.beginPath();
+                ctx.moveTo(x + radius, y);
+                ctx.lineTo(x + cellUnit - radius, y);
+                ctx.arcTo(x + cellUnit, y, x + cellUnit, y + radius, radius);
+                ctx.lineTo(x + cellUnit, y + cellUnit - radius);
+                ctx.arcTo(x + cellUnit, y + cellUnit, x + cellUnit - radius, y + cellUnit, radius);
+                ctx.lineTo(x + radius, y + cellUnit);
+                ctx.arcTo(x, y + cellUnit, x, y + cellUnit - radius, radius);
+                ctx.lineTo(x, y + radius);
+                ctx.arcTo(x, y, x + radius, y, radius);
+                ctx.closePath();
+                
+                ctx.fill();
+                ctx.stroke();
+            });
+        }
+
+        /** Draws the food items, including Cheese Mode skin. */
+        function drawFood() {
+            if (!food || food.length === 0) return;
+            
+            const foodColor = gameSettings.modifiers.cheeseMode ? '#FFD700' : getComputedStyle(document.documentElement).getPropertyValue('--food-color');
+            const shadowColor = gameSettings.modifiers.cheeseMode ? '#CCCC00' : getComputedStyle(document.documentElement).getPropertyValue('--food-color');
+
+            food.forEach(f => {
+                const centerX = f.x * cellUnit + cellUnit / 2;
+                const centerY = f.y * cellUnit + cellUnit / 2;
+                const radius = cellUnit / 2.5;
+
+                ctx.beginPath();
+                ctx.arc(centerX, centerY, radius, 0, 2 * Math.PI);
+                ctx.fillStyle = foodColor;
+                ctx.fill();
+                
+                // Draw "cheese" wedge detail
+                if (gameSettings.modifiers.cheeseMode) {
+                    ctx.fillStyle = '#FFA500'; 
+                    ctx.beginPath();
+                    // Draw a small triangle to look like a wedge cut out
+                    ctx.moveTo(centerX, centerY - radius * 0.5);
+                    ctx.lineTo(centerX + radius * 0.4, centerY + radius * 0.4);
+                    ctx.lineTo(centerX - radius * 0.4, centerY + radius * 0.4);
+                    ctx.fill();
+                }
+                
+                // Shadow/Glow effect
+                ctx.shadowColor = shadowColor;
+                ctx.shadowBlur = 5;
+                ctx.shadowOffsetX = 0;
+                ctx.shadowOffsetY = 0;
+                ctx.fill(); 
+                ctx.shadowBlur = 0; 
+            });
+        }
+        
+        /** Draws the static obstacles (Statue Mode). */
+        function drawObstacles() {
+            staticObstacles.forEach(obs => {
+                const x = obs.x * cellUnit;
+                const y = obs.y * cellUnit;
+                
+                ctx.fillStyle = '#6D4C41'; // Brown for obstacle/statue
+                ctx.fillRect(x, y, cellUnit, cellUnit);
+                ctx.strokeStyle = '#4E342E';
+                ctx.lineWidth = 1;
+                ctx.strokeRect(x, y, cellUnit, cellUnit);
+            });
+        }
+
+        /** Main drawing function. */
+        function drawGame() {
+            drawGrid();
+            drawFood();
+            drawObstacles(); 
+            
+            // Draw Snake 1 (Primary snake, uses theme colors)
+            drawSnakeSegment(snake, getComputedStyle(document.documentElement).getPropertyValue('--snake-head'), getComputedStyle(document.documentElement).getPropertyValue('--snake-body'));
+            
+            // Draw Snake 2 (Secondary snake for Twin Mode, uses hardcoded distinguishing colors)
+            if (gameSettings.modifiers.twinMode) {
+                const headColor2 = '#388E3C'; // Dark Green
+                const bodyColor2 = '#66BB6A'; // Light Green
+                drawSnakeSegment(snake2, headColor2, bodyColor2);
+            }
+        }
+
+        // --- Game Logic ---
+
+        /** Calculates the new head position and adds it to the snake(s). */
+        function advanceSnake() {
+            let head = { x: snake[0].x + dx, y: snake[0].y + dy };
+            let head2;
+            
+            if (gameSettings.walls === 'teleport') {
+                head.x = (head.x + GRID_SIZE) % GRID_SIZE;
+                head.y = (head.y + GRID_SIZE) % GRID_SIZE;
+            }
+            snake.unshift(head);
+            
+            // Twin Mode Advancement: snake2 moves with the same dx/dy
+            if (gameSettings.modifiers.twinMode) {
+                head2 = { x: snake2[0].x + dx, y: snake2[0].y + dy }; 
+                 if (gameSettings.walls === 'teleport') {
+                    head2.x = (head2.x + GRID_SIZE) % GRID_SIZE;
+                    head2.y = (head2.y + GRID_SIZE) % GRID_SIZE;
+                }
+                snake2.unshift(head2);
+            }
+        }
+
+        /** Checks for all possible collisions (walls, self, obstacles, twin snake). */
+        function checkCollision() {
+            const head = snake[0];
+            let hit = false;
+            
+            // 1. Wall Collision (classic mode)
+            if (gameSettings.walls === 'classic') {
+                if (head.x < 0 || head.x >= GRID_SIZE || head.y < 0 || head.y >= GRID_SIZE) hit = true;
+                if (gameSettings.modifiers.twinMode) {
+                    const head2 = snake2[0];
+                    if (head2.x < 0 || head2.x >= GRID_SIZE || head2.y < 0 || head2.y >= GRID_SIZE) hit = true;
+                }
+            }
+            
+            // 2. Self Collision (Snake 1)
+            if (snake.slice(1).some(segment => segment.x === head.x && segment.y === head.y)) hit = true;
+
+            // 3. Collision with static obstacles (Statue Mode)
+            if (staticObstacles.some(obs => obs.x === head.x && obs.y === head.y)) hit = true;
+            
+            if (gameSettings.modifiers.twinMode) {
+                const head2 = snake2[0];
+                
+                // Twin Snake 2 Self Collision
+                if (snake2.slice(1).some(segment => segment.x === head2.x && segment.y === head2.y)) hit = true;
+                
+                // Twin Snake 1 vs Snake 2 Collision (Checking head of 1 against body of 2, and vice-versa)
+                if (snake2.some(segment => segment.x === head.x && segment.y === head.y)) hit = true;
+                if (snake.some(segment => segment.x === head2.x && head2.y === head2.y)) hit = true;
+                
+                // Twin Snake 2 vs static obstacles
+                if (staticObstacles.some(obs => obs.x === head2.x && obs.y === head2.y)) hit = true;
+            }
+
+            return hit;
+        }
+
+        /** Checks if any snake head has eaten food and handles scoring/growth. */
+        function checkFoodEaten() {
+            const heads = [snake[0]];
+            if (gameSettings.modifiers.twinMode) {
+                heads.push(snake2[0]);
+            }
+            
+            let foodEatenIndex = -1;
+            
+            // Check all snake heads against all food locations
+            for (let i = 0; i < food.length; i++) {
+                if (heads.some(h => h.x === food[i].x && h.y === food[i].y)) {
+                    foodEatenIndex = i;
+                    break;
+                }
+            }
+            
+            if (foodEatenIndex !== -1) {
+                const eatenFood = food[foodEatenIndex];
+                
+                // Statue Mode Logic: Food location becomes an obstacle instead of being removed
+                if (gameSettings.modifiers.statueMode) {
+                    staticObstacles.push(eatenFood);
+                }
+
+                // Scoring (Large Food doubles points)
+                const basePoints = 1; 
+                const points = gameSettings.modifiers.largeFood ? basePoints * 2 : basePoints; 
+                score += points;
+                scoreDisplay.textContent = `Score: ${score}`;
+
+                // Remove the eaten food
+                food.splice(foodEatenIndex, 1);
+                
+                // Add new food. 
+                food = food.concat(generateFood(1)); 
+                
+                return true; // Food was eaten
+            }
+            
+            return false; // No food was eaten
+        }
+
+        /** Finds a random, unoccupied location for a new food item. */
+        function generateFoodLocation() {
+            let newFood;
+            let safetyCounter = 0;
+            const maxTries = GRID_SIZE * GRID_SIZE;
+
+            do {
+                newFood = {
+                    x: Math.floor(Math.random() * GRID_SIZE),
+                    y: Math.floor(Math.random() * GRID_SIZE)
+                };
+                safetyCounter++;
+                if (safetyCounter > maxTries) return null; // Failsafe for fully occupied grid
+            } while (
+                snake.some(segment => segment.x === newFood.x && segment.y === newFood.y) || 
+                food.some(f => f.x === newFood.x && f.y === newFood.y) ||
+                staticObstacles.some(obs => obs.x === newFood.x && obs.y === newFood.y) || 
+                (gameSettings.modifiers.twinMode && snake2.some(segment => segment.x === newFood.x && segment.y === newFood.y))
+            ); 
+            return newFood;
+        }
+        
+        /** Generates the specified number of food items based on the 'food' setting. */
+        function generateFood(count = 0) {
+            let numFood = count;
+
+            if (count === 0) { // Initial generation logic
+                if (gameSettings.food === 'random') {
+                    numFood = Math.floor(Math.random() * 3) + 1;
+                } else {
+                    numFood = 1;
+                }
+            } else {
+                // Subsequent generation (always generate 1, or based on settings if needed)
+                numFood = 1; 
+            }
+            
+            let newFoodArray = [];
+            for (let i = 0; i < numFood; i++) {
+                const newLocation = generateFoodLocation();
+                if (newLocation) {
+                    newFoodArray.push(newLocation);
+                }
+            }
+            return newFoodArray;
+        }
+
+        /** Hides the target overlay. */
+        function hideOverlay(targetOverlay) {
+            targetOverlay.style.display = 'none';
+        }
+        
+        /** Hides the settings overlay and restores button visibility if not running. */
+        function closeSettings() {
+            hideOverlay(settingsOverlay);
+            
+            // FIX: If the game is not running (initial state or game over), ensure the Start button is visible
+            if (!isRunning) {
+                startButton.style.display = 'inline-block';
+                pauseButton.style.display = 'none';
+            }
+        }
+
+        /** Opens the settings modal and populates fields based on current settings. */
+        function openSettings() {
+             // If game is running, pause it first
+            if (isRunning && !isPaused) {
+                pauseGame();
+            }
+            
+            // Set radio button and checkbox states based on current gameSettings
+            document.querySelector(`input[name="theme"][value="${gameSettings.theme}"]`).checked = true; 
+            document.querySelector(`input[name="speed"][value="${gameSettings.speed}"]`).checked = true;
+            document.querySelector(`input[name="walls"][value="${gameSettings.walls}"]`).checked = true;
+            document.querySelector(`input[name="food"][value="${gameSettings.food}"]`).checked = true;
+            
+            // Set modifier checkbox states
+            document.getElementById('modInvert').checked = gameSettings.modifiers.invertedControls;
+            document.getElementById('modLargeFood').checked = gameSettings.modifiers.largeFood;
+            document.getElementById('modHotdog').checked = gameSettings.modifiers.hotdogMode;
+            document.getElementById('modCheese').checked = gameSettings.modifiers.cheeseMode;
+            document.getElementById('modStatue').checked = gameSettings.modifiers.statueMode;
+            document.getElementById('modTwin').checked = gameSettings.modifiers.twinMode;
+            document.getElementById('modYinYang').checked = gameSettings.modifiers.yinYangMode;
+
+            settingsOverlay.style.display = 'flex';
+        }
+
+        /** Updates the game settings from the form data. */
+        function updateSettingsFromForm(e) {
+            e.preventDefault();
+            const formData = new FormData(settingsForm);
+            
+            // Update Core Settings
+            gameSettings.theme = formData.get('theme') || 'default'; 
+            gameSettings.speed = formData.get('speed') || 'medium';
+            gameSettings.walls = formData.get('walls') || 'classic';
+            gameSettings.food = formData.get('food') || 'single';
+            
+            // Update Modifiers
+            gameSettings.modifiers.invertedControls = settingsForm.elements['modInvert'].checked;
+            gameSettings.modifiers.largeFood = settingsForm.elements['modLargeFood'].checked;
+            gameSettings.modifiers.hotdogMode = settingsForm.elements['modHotdog'].checked;
+            gameSettings.modifiers.cheeseMode = settingsForm.elements['modCheese'].checked;
+            gameSettings.modifiers.statueMode = settingsForm.elements['modStatue'].checked;
+            gameSettings.modifiers.twinMode = settingsForm.elements['modTwin'].checked;
+            gameSettings.modifiers.yinYangMode = settingsForm.elements['modYinYang'].checked;
+            
+            // If the game is not running, update speed and theme immediately
+            if (!isRunning) {
+                gameSpeed = SPEED_MAP[gameSettings.speed];
+                applyTheme(gameSettings.theme);
+                drawGame(); // Redraw with new theme
+            }
+            
+            // Close settings and restore main button visibility if needed
+            closeSettings();
+        }
+
+        // --- Download Function ---
+        
+        /** Triggers the download of the entire HTML file. */
+        function downloadHTMLFile() {
+            // Get the entire HTML content of the page
+            const htmlContent = document.documentElement.outerHTML;
+            
+            // Create a Blob from the content
+            const blob = new Blob([htmlContent], { type: 'text/html' });
+            
+            // Create a temporary link element
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'snake_game.html'; // Suggested filename
+            
+            // Programmatically click the link to trigger the download
+            document.body.appendChild(a);
+            a.click();
+            
+            // Clean up the temporary link and blob URL
+            document.body.removeChild(a);
+            URL.revokeObjectURL(a.href);
+
+            console.log("HTML file download triggered.");
+        }
+
+
+        // --- Event Handlers for Controls ---
+
+        /** Calculates the next direction based on user input and modifiers. */
+        function changeDirection(newDx, newDy) {
+            if (isChangingDirection) return;
+            
+            // 1. Apply Yin Yang Mode (90-degree Mirrored Controls)
+            if (gameSettings.modifiers.yinYangMode) {
+                const tempDx = newDx;
+                const tempDy = newDy;
+
+                // Rotated: Horizontal input moves vertically, Vertical input moves horizontally
+                newDx = tempDy; 
+                newDy = tempDx;
+                
+                // Mirror/Reverse effect added for challenge
+                newDx = -newDx; 
+            }
+            
+            // 2. Apply Inverted Controls Modifier (Standard inversion)
+            if (gameSettings.modifiers.invertedControls) {
+                newDx = -newDx;
+                newDy = -newDy;
+            }
+
+            // Check for illegal 180-degree turn
+            const isHorizontalReverse = dx === -newDx && newDx !== 0;
+            const isVerticalReverse = dy === -newDy && newDy !== 0;
+
+            if (isHorizontalReverse || isVerticalReverse) return; 
+
+            nextDirection = { dx: newDx, dy: newDy };
+            isChangingDirection = true;
+        }
+
+        function handleKeydown(event) {
+            const key = event.key;
+
+            if (key === ' ' || key === 'Spacebar') {
+                event.preventDefault(); 
+                if (isRunning) {
+                    pauseGame();
+                } else if (statusOverlay.style.display === 'flex' && !isRunning) {
+                    dismissInstructions();
+                }
+                return;
+            }
+
+            if (!isRunning || isPaused) return;
+
+            switch (key) {
+                // Arrow Keys & WASD keys
+                case 'ArrowLeft':
+                case 'a':
+                case 'A':
+                    changeDirection(-1, 0);
+                    break;
+                case 'ArrowUp':
+                case 'w':
+                case 'W':
+                    changeDirection(0, -1);
+                    break;
+                case 'ArrowRight':
+                case 'd':
+                case 'D':
+                    changeDirection(1, 0);
+                    break;
+                case 'ArrowDown':
+                case 's':
+                case 'S':
+                    changeDirection(0, 1);
+                    break;
+            }
+        }
+        
+        // --- Touch/Swipe Controls ---
+        let touchStartX = 0;
+        let touchStartY = 0;
+
+        function handleTouchStart(event) {
+            if (!isRunning || isPaused) return;
+            const touch = event.touches[0];
+            touchStartX = touch.clientX;
+            touchStartY = touch.clientY;
+        }
+
+        function handleTouchMove(event) {
+            event.preventDefault(); 
+        }
+
+        function handleTouchEnd(event) {
+            if (!isRunning || isPaused) return;
+
+            const touch = event.changedTouches[0];
+            const diffX = touch.clientX - touchStartX;
+            const diffY = touch.clientY - touchStartY;
+
+            const threshold = 15; 
+            const absDiffX = Math.abs(diffX);
+            const absDiffY = Math.abs(diffY);
+
+            if (absDiffX > threshold || absDiffY > threshold) {
+                if (absDiffX > absDiffY) {
+                    // Horizontal swipe
+                    if (diffX > 0) {
+                        changeDirection(1, 0); 
+                    } else {
+                        changeDirection(-1, 0); 
+                    }
+                } else {
+                    // Vertical swipe
+                    if (diffY > 0) {
+                        changeDirection(0, 1); 
+                    } else {
+                        changeDirection(0, -1); 
+                    }
+                }
+            }
+        }
+
+
+        // --- Initialization and Event Listeners ---
+
+        window.onload = function() {
+            // Apply initial theme on load
+            applyTheme(gameSettings.theme);
+            setupCanvas();
+            drawGame(); 
+        };
+
+        window.addEventListener('resize', setupCanvas);
+        
+        document.addEventListener('keydown', handleKeydown);
+        startButton.addEventListener('click', startGame);
+        pauseButton.addEventListener('click', pauseGame);
+        restartButton.addEventListener('click', startGame);
+        settingsButton.addEventListener('click', openSettings);
+        downloadButton.addEventListener('click', downloadHTMLFile); 
+        
+        // Event listener for the "Change Settings" button
+        modifySettingsButton.addEventListener('click', () => {
+            hideOverlay(statusOverlay); 
+            openSettings(); 
+        });
+
+        // Dismiss/Okay/Resume button logic
+        okayButton.addEventListener('click', () => {
+            if (!isRunning) {
+                dismissInstructions();
+            } else if (isPaused) {
+                pauseGame(); // Resume game
+            }
+        });
+        
+        // Handle form submission for settings
+        settingsForm.addEventListener('submit', updateSettingsFromForm);
+        
+        // Close settings if clicking outside the content area
+        settingsOverlay.addEventListener('click', function(e) {
+            if (e.target === settingsOverlay) {
+                closeSettings();
+            }
+        });
+
+
+        canvas.addEventListener('touchstart', handleTouchStart, false);
+        canvas.addEventListener('touchmove', handleTouchMove, false);
+        canvas.addEventListener('touchend', handleTouchEnd, false);
+
+        setupCanvas();
+
+    </script>
+
+</body></html>
